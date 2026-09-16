@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class CardMovementScript : MonoBehaviour
 {
 
+    // "mousePos" is short for "mouse position"
     public Vector2 mousePos;
 
 
@@ -15,8 +16,9 @@ public class CardMovementScript : MonoBehaviour
     [SerializeField]
     private Transform buffer; // this should be passed to this script
     
-
-    Vector3 basePos;
+    // "pos" is short for "position"
+    // pos temporarily holds transform.position values so that they may be more easily worked with
+    Vector3 pos;
 
     SpriteRenderer spriteRenderer;
 
@@ -33,9 +35,9 @@ public class CardMovementScript : MonoBehaviour
     {
         Debug.Log("mouse enter");
         spriteRenderer.sortingOrder = 10;
-        basePos = transform.localPosition;
-        basePos.y += 3.5f;
-        transform.localPosition = basePos;
+        pos = transform.localPosition;
+        pos.y += 3.5f; // maybe not hard code this value?
+        transform.localPosition = pos;
     }
 
     // the card should return to as it was here
@@ -56,11 +58,7 @@ public class CardMovementScript : MonoBehaviour
     // the card should move to the cursor's position
     private void OnMouseDrag()
     {
-
-        // !!! IMPORTANT !!!
-        // this needs to be removed or changed at a later date
-        //mousePos = inputManager.mousePos;
-
+        // getting the mouse's position
         mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
 
         transform.position = mousePos;
