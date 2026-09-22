@@ -9,7 +9,7 @@ public class ClutterDecoEditorTool : EditorWindow
     GameObject spawnedObject, targetObject;
     int amount, objectID;
     float range;
-    bool randX, randY, randZ;
+    bool randX, randY, randZ; // rand is short for "random"
 
     /// not passed in OnGUI ///
 
@@ -17,9 +17,6 @@ public class ClutterDecoEditorTool : EditorWindow
 
     // used to store transform.position values
     Vector3 pos;
-
-    // this is used to randomize the position of the spawned object
-    Vector3 addedPos;
 
 
     [MenuItem("Tools/Decoration/Clutter")]
