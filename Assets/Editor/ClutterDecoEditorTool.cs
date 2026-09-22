@@ -3,17 +3,24 @@ using UnityEditor;
 
 public class ClutterDecoEditorTool : EditorWindow
 {
-    // should be passed in the OnGUI method
+    /// should be passed in the OnGUI method ///
+    
+
     GameObject spawnedObject, targetObject;
     int amount, objectID;
     float range;
     bool randX, randY, randZ;
 
-    // not passed in OnGUI
+    /// not passed in OnGUI ///
+
     GameObject justSpawned;
 
     // used to store transform.position values
     Vector3 pos;
+
+    // this is used to randomize the position of the spawned object
+    Vector3 addedPos;
+
 
     [MenuItem("Tools/Decoration/Clutter")]
     public static void openWindow()
@@ -28,7 +35,9 @@ public class ClutterDecoEditorTool : EditorWindow
         spawnedObject = EditorGUILayout.ObjectField("Spawned Object", spawnedObject, typeof(GameObject), true) as GameObject;
         targetObject = EditorGUILayout.ObjectField("Target Object", targetObject, typeof(GameObject), true) as GameObject;
 
-        EditorGUILayout.LabelField("A number that will be appended to the end of spawned object(s) name. Reset when spawning a new type of object");
+        EditorGUILayout.LabelField("A number that will be appended to the end of");
+        EditorGUILayout.LabelField("spawned object(s) name. Reset when spawning");
+        EditorGUILayout.LabelField("a new type of object");
         objectID = EditorGUILayout.IntField("Object ID", objectID);
         
         amount = EditorGUILayout.IntField("Amount Spawned", amount);
@@ -56,21 +65,32 @@ public class ClutterDecoEditorTool : EditorWindow
 
             pos = justSpawned.transform.position;
 
-            if (randX)
+            randomizePosition();
+
+            while (Vector3.Distance(targetObject.transform.position, pos) > range)
             {
-                pos.x += Random.Range(range, -range);    
-            }
-            if (randY)
-            {
-                pos.y += Random.Range(range, -range);
-            }
-            if (randZ)
-            {
-                pos.z += Random.Range(range, -range);
+                pos = justSpawned.transform.position;
+                randomizePosition();
             }
 
             justSpawned.transform.position = pos;
             objectID += 1;
+        }
+    }
+
+    void randomizePosition()
+    {
+        if (randX)
+        {
+            pos.x += Random.Range(range, -range);
+        }
+        if (randY)
+        {
+            pos.y += Random.Range(range, -range);
+        }
+        if (randZ)
+        {
+            pos.z += Random.Range(range, -range);
         }
     }
 }
