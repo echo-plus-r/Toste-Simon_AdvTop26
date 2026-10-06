@@ -20,19 +20,29 @@ public class DEV_CardManager : MonoBehaviour
 
     }
 
+    // draw top card from draw pile into hand
     void OnF1(InputValue iv) 
     {
         //f1 = iv.Get<float>();
 
-        Debug.Log(cardManager.deck);
-        Debug.Log(cardManager.hand);
-        cardManager.moveTopCard(cardManager.draw, cardManager.hand);
+        cardManager.drawToHand();
+    }
+
+    // discard top card from hand into discard pile
+    // note this is for testing purposes, it will cause errors if used when hand is empty
+    void OnF2(InputValue iv) 
+    {
+        //f2 = iv.Get<float>();
+
+        cardManager.moveTopCard(cardManager.hand, cardManager.discard);
         cardManager.updateUI();
     }
 
-    void OnF2(InputValue iv) { f2 = iv.Get<float>(); }
-
-    void OnF3(InputValue iv) { f3 = iv.Get<float>(); }
+    // move every card from the discard pile to the draw pile
+    void OnF3(InputValue iv) 
+    {
+        cardManager.drawRefresh();
+    }
 
     void OnF4(InputValue iv) { f4 = iv.Get<float>(); }
 }

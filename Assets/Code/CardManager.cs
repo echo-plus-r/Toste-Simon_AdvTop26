@@ -36,13 +36,12 @@ public class CardManager : MonoBehaviour
         }
         roundStart();
         turnStart();
-        Debug.Log(draw[0]);
-        Debug.Log(draw[1]);
         updateUI();
     }
 
     // this is a quick and dirty method that could likely be opiomized
     // this only needs to be used by this script, it has been made public temporaraly for testing purposes
+    // should probably call this whenever another card moving method runs
     public void updateUI()
     {
         viewDeckText.text = "View Deck: " + deck.Count;
@@ -62,12 +61,32 @@ public class CardManager : MonoBehaviour
 
         // the draw array should be randomized here
     }
+
+    public void roundEnd()
+    {
+        draw.Clear();
+        hand.Clear();
+        discard.Clear();
+        graveyard.Clear();
+    }
     public void turnStart()
     {
-        for (int i = 0; i < baseDraw; i++) 
+        if ((draw.Count + discard.Count) >= baseDraw)
         {
-            moveTopCard(draw, hand);
+            for (int i = 0; i < baseDraw; i++)
+            {
+                drawToHand();
+            }
         }
+        else // should trigger if there are less cards in discard and draw then cards that need to be drawn
+        {
+            for (int i = 0; i < draw.Count + discard.Count; i++)
+            {
+                drawToHand();
+            }
+        }
+
+            updateUI();
     }
 
     public void turnEnd()
@@ -85,6 +104,8 @@ public class CardManager : MonoBehaviour
         }
         
         hand.Clear();
+
+        updateUI();
     }
     
     // esentally a "draw" 
@@ -92,6 +113,47 @@ public class CardManager : MonoBehaviour
     {
         destination.Add(source[0]);
         source.Remove(source[0]);
+    }
+
+    // this is untested, be weary...
+    public void moveGivenCard(Card card, List<Card> source, List<Card> destinition)
+    {
+        if (source.Contains(card))
+        {
+            source.Remove(card);
+            destinition.Add(card);
+        }
+        else 
+        {
+            Debug.LogWarning("Given card is not in given source");
+        }
+        
+    }
+
+    public void drawToHand()
+    {
+        if (draw.Count <= 0)
+        {
+            drawRefresh();
+        }
+        moveTopCard(draw, hand);
+        updateUI();
+        
+    }
+
+    // should only be called if discard has more than 1 card in it
+    public void drawRefresh()
+    {
+
+        foreach (Card i in discard)
+        {
+            draw.Add(i);
+        }
+        discard.Clear();
+
+        // the draw pile should be shuffled here
+
+        updateUI();
     }
 
 }
