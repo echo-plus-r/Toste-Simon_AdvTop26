@@ -961,6 +961,9 @@ MonoBehaviour:
   viewHandText: {fileID: 2073153080}
   viewGraveyardText: {fileID: 1950590642}
   baseDraw: 1
+  cardPrefab: {fileID: 574124927746738333, guid: 42d5359af9b416a46b08c110426752d3, type: 3}
+  buffer: {fileID: 591108609}
+  testArtwork: {fileID: -4343534662954296152, guid: 7686cf6a14ced564f8dbdb221a626368, type: 3}
 --- !u!4 &616590871
 Transform:
   m_ObjectHideFlags: 0

@@ -5,19 +5,31 @@ using UnityEngine;
 public class CardManager : MonoBehaviour
 {
     // the deck lists
-    public List<Card> deck = new List<Card>();
-    public List<Card> draw = new List<Card>();
-    public List<Card> discard = new List<Card>();
-    public List<Card> hand = new List<Card>();
-    public List<Card> graveyard = new List<Card>();
+    public List<Card> deck = new List<Card>(); // this contains a copy of every card the player has. never changed during a round
+    public List<Card> draw = new List<Card>(); // the player draws cards from here during a round
+    public List<Card> discard = new List<Card>(); // the player discards cards here
+    public List<Card> hand = new List<Card>(); // this is the player's hand
+    public List<Card> graveyard = new List<Card>(); // cards that enter here are not shuffled into any other pile
+
+
+    [Header("UI Text")]
 
     // refrences to the text on the view buttons
-    public TMP_Text viewDeckText, viewDrawText, viewDiscardText, viewHandText, viewGraveyardText;
+    public TMP_Text viewDeckText;
+    public TMP_Text  viewDrawText, viewDiscardText, viewHandText, viewGraveyardText;
 
     // determines how many cards the player draws when their turn starts
     public int baseDraw;
 
     Card newCard;
+
+    public GameObject cardPrefab;
+
+    // should be passed to an instantiated card prefab
+    public Transform buffer;
+
+    // remove later
+    public Sprite testArtwork;
 
     private void Start()
     {
@@ -30,6 +42,16 @@ public class CardManager : MonoBehaviour
     private void removeStart()
     {
         newCard = new Card();
+
+        //defining test variables for the new card
+        // remove later
+        newCard.mana = 1;
+        newCard.name = "TESTING NAME";
+        newCard.type = "Skill";
+        newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
+        newCard.artwork = testArtwork;
+
+
         for (int i = 0; i < 12; i++)
         {
             deck.Add(newCard);
@@ -91,10 +113,6 @@ public class CardManager : MonoBehaviour
 
     public void turnEnd()
     {
-        //for (int i = 0; i < hand.Count; i++)
-        //{
-        //    moveTopCard(hand, discard);
-        //}
 
         foreach (Card i in hand)
         {
@@ -109,19 +127,31 @@ public class CardManager : MonoBehaviour
     }
     
     // esentally a "draw" 
-    public void moveTopCard(List<Card> source, List<Card> destination)
+    // to hand is true if the card is being moved to the hand
+    public void moveTopCard(List<Card> source, List<Card> destination, bool toHand)
     {
+        if (toHand)
+        {
+            createCardPrefab(source[0]);
+        }
         destination.Add(source[0]);
         source.Remove(source[0]);
+        
     }
 
     // this is untested, be weary...
-    public void moveGivenCard(Card card, List<Card> source, List<Card> destinition)
+    // to hand should be true if the card is being moved to the hand
+    public void moveGivenCard(Card card, List<Card> source, List<Card> destinition, bool toHand)
     {
         if (source.Contains(card))
         {
             source.Remove(card);
             destinition.Add(card);
+
+            if (toHand)
+            {
+                createCardPrefab(card);
+            }
         }
         else 
         {
@@ -136,7 +166,7 @@ public class CardManager : MonoBehaviour
         {
             drawRefresh();
         }
-        moveTopCard(draw, hand);
+        moveTopCard(draw, hand, true);
         updateUI();
         
     }
@@ -156,4 +186,17 @@ public class CardManager : MonoBehaviour
         updateUI();
     }
 
+    // this creates a prefab linked to a card object, it is not creating cards.
+    public void createCardPrefab(Card card)
+    {
+        GameObject justSpawned;
+        CardMovementScript cardMovementScript;
+        justSpawned = Instantiate(cardPrefab);
+
+        cardMovementScript = justSpawned.GetComponentInChildren<CardMovementScript>();
+        cardMovementScript.buffer = buffer;
+
+        cardMovementScript.refreshDataVisuals(card);
+
+    }
 }

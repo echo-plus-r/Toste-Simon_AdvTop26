@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class CardMovementScript : MonoBehaviour
 {
@@ -13,14 +14,23 @@ public class CardMovementScript : MonoBehaviour
 
     [SerializeField]
     private Transform parentTransform;
-    [SerializeField]
-    private Transform buffer; // this should be passed to this script
+    
+    // this was private and serialized before
+    // make this a get set if issues arise
+    // buffer is used to determine wether a card is played or sent back to the hand, depending on it's height in relation to the buffer.
+    public Transform buffer; // this should be passed to this script
     
     // "pos" is short for "position"
     // pos temporarily holds transform.position values so that they may be more easily worked with
     Vector3 pos;
 
     SpriteRenderer spriteRenderer;
+
+    [Header("Visuals")]
+    public SpriteRenderer artwork;
+    public TMP_Text title, mana, description, type;
+    
+    
 
     // used for when the card is being dragged around by the mouse
     bool selected;
@@ -65,14 +75,17 @@ public class CardMovementScript : MonoBehaviour
 
     }
 
-    // the card should check if it's over or under the buffer, and react accordingly
     private void OnMouseUp()
     {
         Debug.Log("mouse up");
+
+        // this is checking if the card has been released above a certain height
+        // if it is above a certain height, then play it
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
         }
+        // return to hand if released too low
         else
         {
             transform.localPosition = Vector3.zero;
@@ -87,4 +100,14 @@ public class CardMovementScript : MonoBehaviour
         selected = true;
     }
 
+    // this updates the visuals of the card (name, art, etc.)
+    // this should be called whenever a card is created.
+    public void refreshDataVisuals(Card card)
+    {
+        title.text = card.name;
+        mana.text = card.mana.ToString();
+        description.text = card.description;
+        type.text = card.type;
+        artwork.sprite = card.artwork;
+    }
 }

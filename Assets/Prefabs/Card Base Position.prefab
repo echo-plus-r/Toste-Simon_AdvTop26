@@ -141,6 +141,11 @@ MonoBehaviour:
   mousePos: {x: 0, y: 0}
   parentTransform: {fileID: 0}
   buffer: {fileID: 0}
+  artwork: {fileID: 2745231251382508583}
+  title: {fileID: 2289056437746589920}
+  mana: {fileID: 5298712008382332592}
+  description: {fileID: 6521814262168001507}
+  type: {fileID: 9116176293948433661}
 --- !u!61 &5511216097901682724
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -34,7 +34,7 @@ public class DEV_CardManager : MonoBehaviour
     {
         //f2 = iv.Get<float>();
 
-        cardManager.moveTopCard(cardManager.hand, cardManager.discard);
+        cardManager.moveTopCard(cardManager.hand, cardManager.discard, false);
         cardManager.updateUI();
     }
 
