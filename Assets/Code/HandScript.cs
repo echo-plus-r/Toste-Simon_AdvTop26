@@ -9,14 +9,16 @@ public class HandScript : MonoBehaviour
     public int cardCount;
 
     // an array holding card gameObjects
-    GameObject[] cards;
+    // this should maybe be a list, idk
+    public GameObject[] cards;
 
-    // a reference to the gameObjects own RectTransfrom
-    RectTransform rectTransform;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rectTransform = GetComponent<RectTransform>();
+        // remove later
+        cardCount = cards.Length;
+        CardPosUpdate();
     }
 
     // Update is called once per frame
@@ -27,10 +29,14 @@ public class HandScript : MonoBehaviour
 
     void CardPosUpdate()
     {
-        float difference = rectTransform.localScale.x / cardCount;
-        foreach (GameObject i in cards)
+        float baseDifference = transform.localScale.x / cardCount;
+        float centerDifference = baseDifference / 2;
+
+        for (int i = 0; i < cards.Length; i++)
         {
-            
+            Vector3 pos = cards[i].transform.position;
+            pos.x = ((baseDifference * i) + centerDifference) - (transform.localScale.x / 2);
+            cards[i].transform.position = pos;
         }
     }
 }

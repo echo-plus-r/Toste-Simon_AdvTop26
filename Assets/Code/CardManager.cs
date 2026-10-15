@@ -28,6 +28,9 @@ public class CardManager : MonoBehaviour
     // should be passed to an instantiated card prefab
     public Transform buffer;
 
+    // a reference to the hand script on the hand object in the scene
+    public HandScript handScript;
+
     // remove later
     public Sprite testArtwork;
 
