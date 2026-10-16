@@ -174,6 +174,33 @@ public class CardManager : MonoBehaviour
         
     }
 
+    public void discardFromHand(GameObject cardGameObject)
+    {
+        CardMovementScript cardMovementScript = cardGameObject.GetComponentInChildren<CardMovementScript>();
+        Card cardData = cardMovementScript.cardData; 
+        moveGivenCard(cardData, hand, discard, false);
+
+        
+
+        try
+        {
+            handScript.cards.Remove(cardGameObject);
+            Debug.Log("removed card from list");
+        }
+        catch
+        {
+            Debug.LogError("ERROR: " + cardGameObject + " not found in hand list");
+        }
+
+        handScript.CardPosUpdate();
+
+
+        updateUI();
+
+        // change this to de-activate the card if you decide to do something fancy
+        GameObject.Destroy(cardGameObject);
+    }
+
     // should only be called if discard has more than 1 card in it
     public void drawRefresh()
     {
@@ -198,8 +225,15 @@ public class CardManager : MonoBehaviour
 
         cardMovementScript = justSpawned.GetComponentInChildren<CardMovementScript>();
         cardMovementScript.buffer = buffer;
+        cardMovementScript.cardData = card;
+        cardMovementScript.cardManager = gameObject.GetComponent<CardManager>();
+        cardMovementScript.parentGameObject = justSpawned;
 
+        // this can maybe be done in the card movement script's start?
         cardMovementScript.refreshDataVisuals(card);
+
+        handScript.cards.Add(justSpawned);
+        handScript.CardPosUpdate();
 
     }
 }

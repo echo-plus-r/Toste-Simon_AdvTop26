@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HandScript : MonoBehaviour
@@ -10,14 +11,14 @@ public class HandScript : MonoBehaviour
 
     // an array holding card gameObjects
     // this should maybe be a list, idk
-    public GameObject[] cards;
+    //public GameObject[] cards;
+    public List<GameObject> cards = new List<GameObject>();
 
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // remove later
-        cardCount = cards.Length;
         CardPosUpdate();
     }
 
@@ -27,15 +28,16 @@ public class HandScript : MonoBehaviour
         
     }
 
-    void CardPosUpdate()
+    public void CardPosUpdate()
     {
-        float baseDifference = transform.localScale.x / cardCount;
+        float baseDifference = transform.localScale.x / cards.Count;
         float centerDifference = baseDifference / 2;
 
-        for (int i = 0; i < cards.Length; i++)
+        for (int i = 0; i < cards.Count; i++)
         {
             Vector3 pos = cards[i].transform.position;
             pos.x = ((baseDifference * i) + centerDifference) - (transform.localScale.x / 2);
+            pos.y = transform.position.y;
             cards[i].transform.position = pos;
         }
     }

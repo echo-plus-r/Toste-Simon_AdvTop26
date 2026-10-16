@@ -34,8 +34,9 @@ public class DEV_CardManager : MonoBehaviour
     {
         //f2 = iv.Get<float>();
 
-        cardManager.moveTopCard(cardManager.hand, cardManager.discard, false);
-        cardManager.updateUI();
+        //cardManager.moveTopCard(cardManager.hand, cardManager.discard, false);
+        cardManager.discardFromHand(cardManager.handScript.cards[0]);
+        //cardManager.updateUI();
     }
 
     // move every card from the discard pile to the draw pile

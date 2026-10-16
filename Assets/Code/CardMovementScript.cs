@@ -11,6 +11,16 @@ public class CardMovementScript : MonoBehaviour
     // "mousePos" is short for "mouse position"
     public Vector2 mousePos;
 
+    #region Passed By Card Manager
+    // make this a get set if causing issues
+    // should be passed by CardManager script
+    public Card cardData;
+
+    // should be passed to by the card manager
+    public CardManager cardManager;
+
+    public GameObject parentGameObject;
+    #endregion
 
     [SerializeField]
     private Transform parentTransform;
@@ -46,7 +56,7 @@ public class CardMovementScript : MonoBehaviour
         Debug.Log("mouse enter");
         spriteRenderer.sortingOrder = 10;
         pos = transform.localPosition;
-        pos.y += 3.5f; // maybe not hard code this value?
+        pos.y += 1f; // maybe not hard code this value?
         transform.localPosition = pos;
     }
 
@@ -84,6 +94,7 @@ public class CardMovementScript : MonoBehaviour
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
+            cardManager.discardFromHand(parentGameObject);
         }
         // return to hand if released too low
         else
