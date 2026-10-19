@@ -45,5 +45,10 @@ public class DEV_CardManager : MonoBehaviour
         cardManager.drawRefresh();
     }
 
-    void OnF4(InputValue iv) { f4 = iv.Get<float>(); }
+    // pause the game in the editor
+    void OnF4(InputValue iv) 
+    {
+        f4 = iv.Get<float>();
+        Debug.Break();
+    }
 }

@@ -23,11 +23,13 @@ public class CardManager : MonoBehaviour
     // determines how many cards the player draws when their turn starts
     public int baseDraw;
 
+    // this is used to temporaraly store card data until it can be added to a list
     Card newCard;
 
     public GameObject cardPrefab;
 
     // should be passed to an instantiated card prefab
+    // see CardMovementScript for how the buffer works
     public Transform buffer;
 
     // a reference to the hand script on the hand object in the scene
@@ -50,7 +52,7 @@ public class CardManager : MonoBehaviour
 
         // adding some test cards to the deck
         // remove later
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 100; i++)
         {
             newCard = new Card();
 
@@ -68,7 +70,7 @@ public class CardManager : MonoBehaviour
             deck.Add(newCard);
         }
 
-        roundStart();
+        combatStart();
         turnStart();
         updateUI();
 
@@ -87,7 +89,10 @@ public class CardManager : MonoBehaviour
         viewGraveyardText.text = "View Graveyard: " + graveyard.Count;
     }
 
-    public void roundStart()
+
+    // runs at the start of combat
+    // combat is defined as a sub gameplay loop which players play cards
+    public void combatStart()
     {
         // i don't actually know if you need to clear the list, since we're making it point to a reference anyway
         // ^ better safe than sorry i guess
@@ -108,15 +113,21 @@ public class CardManager : MonoBehaviour
         
     }
 
-    public void roundEnd()
+    // runs at the end of combat
+    // combat is defined as a sub gameplay loop which players play cards
+    public void combatEnd()
     {
         draw.Clear();
         hand.Clear();
         discard.Clear();
         graveyard.Clear();
     }
+
+    // runs at the start of the player's turn
+    // a turn is typically when the player draws a new hand of cards, and all refreshing resources are refreshed
     public void turnStart()
     {
+        // drawing the inital hand of cards
         if ((draw.Count + discard.Count) >= baseDraw)
         {
             for (int i = 0; i < baseDraw; i++)
@@ -135,6 +146,9 @@ public class CardManager : MonoBehaviour
             updateUI();
     }
 
+    // should run at the end of the player's turn
+    // player input should trigger the end of a turn
+    // a turn is typically when the player draws a new hand of cards, and all refreshing resources are refreshed
     public void turnEnd()
     {
 
@@ -163,7 +177,8 @@ public class CardManager : MonoBehaviour
         
     }
 
-    // this is untested, be weary...
+    // moves a given card from one list to another
+    // DEV: this is untested, be weary...
     // to hand should be true if the card is being moved to the hand
     public void moveGivenCard(Card card, List<Card> source, List<Card> destinition, bool toHand)
     {
@@ -184,6 +199,9 @@ public class CardManager : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// moves the top card from the draw pile into the player's hand
+    /// </summary>
     public void drawToHand()
     {
         if (draw.Count <= 0)
@@ -195,14 +213,14 @@ public class CardManager : MonoBehaviour
         
     }
 
+    // this is used when a card in the game scene (in the player's hand) is discarded
     public void discardFromHand(GameObject cardGameObject)
     {
         CardMovementScript cardMovementScript = cardGameObject.GetComponentInChildren<CardMovementScript>();
         Card cardData = cardMovementScript.cardData; 
+
         moveGivenCard(cardData, hand, discard, false);
-
         
-
         try
         {
             handScript.cards.Remove(cardGameObject);
@@ -215,19 +233,22 @@ public class CardManager : MonoBehaviour
 
         handScript.CardPosUpdate();
 
-
         updateUI();
 
         // change this to de-activate the card if you decide to do something fancy
         GameObject.Destroy(cardGameObject);
     }
 
-    // should only be called if discard has more than 1 card in it
+    /// <summary>
+    /// shuffles the discard pile into the draw pile.
+    /// should only be called if the discard pile has more than 1 card in it
+    /// </summary>
     public void drawRefresh()
     {
         // unsure if this needs to be done, more of a percaution than anything
         tempHolder.Clear();
 
+        // moving each card in the discard to the temporary holder
         foreach (Card i in discard)
         {
             tempHolder.Add(i);
@@ -236,6 +257,7 @@ public class CardManager : MonoBehaviour
 
         tempHolder = shuffleCardList(tempHolder);
 
+        // adding the cards from the temporary holder into the draw pile
         foreach (Card i in tempHolder)
         {
             draw.Add(i);
@@ -249,9 +271,12 @@ public class CardManager : MonoBehaviour
     {
         GameObject justSpawned;
         CardMovementScript cardMovementScript;
+
         justSpawned = Instantiate(cardPrefab);
 
         cardMovementScript = justSpawned.GetComponentInChildren<CardMovementScript>();
+
+        // passing needed variables
         cardMovementScript.buffer = buffer;
         cardMovementScript.cardData = card;
         cardMovementScript.cardManager = gameObject.GetComponent<CardManager>();

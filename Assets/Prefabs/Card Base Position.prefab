@@ -138,10 +138,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b42e2e4c820b2ff48907d4e73316acb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardMovementScript
-  mousePos: {x: 0, y: 0}
+  cardManager: {fileID: 0}
+  parentGameObject: {fileID: 0}
+  sortingOrder: 0
   parentTransform: {fileID: 0}
   buffer: {fileID: 0}
-  artwork: {fileID: 2745231251382508583}
+  artworkSpriteRenderer: {fileID: 2745231251382508583}
+  baseSpriteRenderer: {fileID: 538348834386894260}
   title: {fileID: 2289056437746589920}
   mana: {fileID: 5298712008382332592}
   description: {fileID: 6521814262168001507}
@@ -399,7 +402,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1931424691650064400}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.2}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -547,7 +550,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 8.907983, y: 2.2006106, z: 8.848325, w: 2.5001106}
+  m_margin: {x: 8.907983, y: 2.2885702, z: 8.848325, w: 2.5001106}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -635,7 +638,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

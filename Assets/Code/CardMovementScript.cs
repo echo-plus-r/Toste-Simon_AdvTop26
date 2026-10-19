@@ -9,7 +9,8 @@ public class CardMovementScript : MonoBehaviour
 {
 
     // "mousePos" is short for "mouse position"
-    public Vector2 mousePos;
+    // DEV: this used to be public, make it public again if there are issues
+    Vector3 mousePos;
 
     #region Passed By Card Manager
     // make this a get set if causing issues
@@ -22,8 +23,8 @@ public class CardMovementScript : MonoBehaviour
     public GameObject parentGameObject;
     #endregion
 
-    [SerializeField]
-    private Transform parentTransform;
+    // should be passed by the hand script
+    public int sortingOrder;
     
     // this was private and serialized before
     // make this a get set if issues arise
@@ -34,10 +35,9 @@ public class CardMovementScript : MonoBehaviour
     // pos temporarily holds transform.position values so that they may be more easily worked with
     Vector3 pos;
 
-    SpriteRenderer spriteRenderer;
-
     [Header("Visuals")]
-    public SpriteRenderer artwork;
+    public SpriteRenderer artworkSpriteRenderer;
+    public SpriteRenderer baseSpriteRenderer;
     public TMP_Text title, mana, description, type;
     
     
@@ -47,16 +47,22 @@ public class CardMovementScript : MonoBehaviour
 
     private void Start()
     {
-        parentTransform = GetComponentInParent<Transform>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        
     }
 
+    // this runs when the mouse hover overs the card
     private void OnMouseEnter()
     {
         Debug.Log("mouse enter");
-        spriteRenderer.sortingOrder = 10;
         pos = transform.localPosition;
-        pos.y += 1f; // maybe not hard code this value?
+
+        // moving the card upwards
+        // DEV: maybe not hard code this value?
+        pos.y += 1f; 
+
+        // bringing the card to the top of the sorting order
+        pos.z = -5;
+
         transform.localPosition = pos;
     }
 
@@ -65,32 +71,39 @@ public class CardMovementScript : MonoBehaviour
     {
         Debug.Log("mouse exit");
 
-
+        // this prevents the player from mistakenly releasing the card when moving the mouse quickly
         if (!selected)
         {
+            // because the object we're moving is parented to it's base position, we can just set the position to zero
             transform.localPosition = Vector3.zero;
-            spriteRenderer.sortingOrder = 1;
         }
 
         
     }
 
-    // the card should move to the cursor's position
+    // runs when the player clicks on the card and drags it around
+    // currently follows the mouse
     private void OnMouseDrag()
     {
         // getting the mouse's position
         mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
 
+        // this position (and any higher) are reserved for cards being hovered over or dragged around
+        mousePos.z = -9f;
+
+        // setting the card's position as the mouse's position
         transform.position = mousePos;
 
     }
 
+    // runs when the player releases the mouse button after pressing the mouse button down on a card
     private void OnMouseUp()
     {
         Debug.Log("mouse up");
 
         // this is checking if the card has been released above a certain height
         // if it is above a certain height, then play it
+        // said hight is determined by the buffer game object
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
@@ -100,7 +113,6 @@ public class CardMovementScript : MonoBehaviour
         else
         {
             transform.localPosition = Vector3.zero;
-            spriteRenderer.sortingOrder = 1;
         }
             selected = false;
     }
@@ -108,6 +120,9 @@ public class CardMovementScript : MonoBehaviour
     private void OnMouseDown()
     {
         Debug.Log("mouse down");
+
+        // the selected variable is used to track if the mouse button is down or not
+        // this is used to determine if the player is really releacing a card, or if the mouse has left the bounds of the card by moving quick enough
         selected = true;
     }
 
@@ -119,6 +134,6 @@ public class CardMovementScript : MonoBehaviour
         mana.text = card.mana.ToString();
         description.text = card.description;
         type.text = card.type;
-        artwork.sprite = card.artwork;
+        artworkSpriteRenderer.sprite = card.artwork;
     }
 }
