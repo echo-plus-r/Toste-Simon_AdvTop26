@@ -11,6 +11,8 @@ public class CardManager : MonoBehaviour
     public List<Card> hand = new List<Card>(); // this is the player's hand
     public List<Card> graveyard = new List<Card>(); // cards that enter here are not shuffled into any other pile
 
+    List<Card> tempHolder = new List<Card>(); // this is used to temporarily store cards. this is used for shuffling
+
 
     [Header("UI Text")]
 
@@ -44,24 +46,33 @@ public class CardManager : MonoBehaviour
     // used for testing, remove later
     private void removeStart()
     {
-        newCard = new Card();
+        
 
-        //defining test variables for the new card
+        // adding some test cards to the deck
         // remove later
-        newCard.mana = 1;
-        newCard.name = "TESTING NAME";
-        newCard.type = "Skill";
-        newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
-        newCard.artwork = testArtwork;
-
-
         for (int i = 0; i < 12; i++)
         {
+            newCard = new Card();
+
+            //defining test variables for the new card
+            // remove later
+            newCard.mana = 1;
+            newCard.name = "TESTING NAME ";
+            newCard.type = "Skill";
+            newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
+            newCard.artwork = testArtwork;
+
+            // remove later
+            newCard.name = newCard.name + i;
+
             deck.Add(newCard);
         }
+
         roundStart();
         turnStart();
         updateUI();
+
+        
     }
 
     // this is a quick and dirty method that could likely be opiomized
@@ -78,13 +89,23 @@ public class CardManager : MonoBehaviour
 
     public void roundStart()
     {
+        // i don't actually know if you need to clear the list, since we're making it point to a reference anyway
+        // ^ better safe than sorry i guess
+        tempHolder.Clear();
 
         foreach (Card i in deck)
         {
-            draw.Add(i);
+            tempHolder.Add(i);
         }
 
-        // the draw array should be randomized here
+        tempHolder = shuffleCardList(deck);
+
+        draw.Clear();
+        foreach (Card i in tempHolder)
+        {
+            draw.Add(i);
+        }
+        
     }
 
     public void roundEnd()
@@ -204,14 +225,21 @@ public class CardManager : MonoBehaviour
     // should only be called if discard has more than 1 card in it
     public void drawRefresh()
     {
+        // unsure if this needs to be done, more of a percaution than anything
+        tempHolder.Clear();
 
         foreach (Card i in discard)
         {
-            draw.Add(i);
+            tempHolder.Add(i);
         }
         discard.Clear();
 
-        // the draw pile should be shuffled here
+        tempHolder = shuffleCardList(tempHolder);
+
+        foreach (Card i in tempHolder)
+        {
+            draw.Add(i);
+        }
 
         updateUI();
     }
@@ -235,5 +263,36 @@ public class CardManager : MonoBehaviour
         handScript.cards.Add(justSpawned);
         handScript.CardPosUpdate();
 
+    }
+
+    ///<summary>
+    /// takes an unshuffled list and returns a shuffled list using the Fisher-Yates shuffle algorithm
+    ///</summary>
+    public List<Card> shuffleCardList(List<Card> _unshuffled)
+    {
+        // this is the list that holds the shuffled cards, it's returned at the end of the method
+        List<Card> shuffled = new List<Card>();
+
+        List<Card> unshuffled = new List<Card>();
+
+        foreach (Card i in _unshuffled)
+        {
+            unshuffled.Add(i);
+        }
+
+        // holds the position in the unshuffled list of the randomly slected card
+        int selectedCard;
+
+        // stores the inital number of cards in the unshuffled list
+        int cardAmount = unshuffled.Count;
+
+        for (int i = 0; i < cardAmount; i++)
+        {
+            selectedCard = Random.Range(0, unshuffled.Count - 1);
+            shuffled.Add(unshuffled[selectedCard]);
+            unshuffled.RemoveAt(selectedCard);
+        }
+        
+        return shuffled;
     }
 }
