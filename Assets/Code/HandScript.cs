@@ -18,17 +18,12 @@ public class HandScript : MonoBehaviour
     void Start()
     {
         // remove later
-        CardPosUpdate();
+        cardPosUpdate();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     // calculates where each card game object should be and moves it there
-    public void CardPosUpdate()
+    public void cardPosUpdate()
     {
         CardMovementScript cardMovementScript;
 
