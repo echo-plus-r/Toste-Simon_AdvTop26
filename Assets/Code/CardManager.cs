@@ -52,7 +52,7 @@ public class CardManager : MonoBehaviour
 
         // adding some test cards to the deck
         // remove later
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 10; i++)
         {
             newCard = new Card();
 
@@ -231,7 +231,7 @@ public class CardManager : MonoBehaviour
             Debug.LogError("ERROR: " + cardGameObject + " not found in hand list");
         }
 
-        handScript.CardPosUpdate();
+        handScript.cardPosUpdate();
 
         updateUI();
 
@@ -286,7 +286,7 @@ public class CardManager : MonoBehaviour
         cardMovementScript.refreshDataVisuals(card);
 
         handScript.cards.Add(justSpawned);
-        handScript.CardPosUpdate();
+        handScript.cardPosUpdate();
 
     }
 
