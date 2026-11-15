@@ -12,4 +12,6 @@ public class Card
 
     // the amount of mana used to play the card
     public int mana;
+
+    public CardEffects effect;
 }

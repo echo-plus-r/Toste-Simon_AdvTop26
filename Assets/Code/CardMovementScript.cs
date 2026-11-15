@@ -107,6 +107,7 @@ public class CardMovementScript : MonoBehaviour
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
+            cardData.effect.Effect();
             cardManager.discardFromHand(parentGameObject);
         }
         // return to hand if released too low

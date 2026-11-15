@@ -839,6 +839,7 @@ MonoBehaviour:
   buffer: {fileID: 591108609}
   handScript: {fileID: 55683954}
   testArtwork: {fileID: -4343534662954296152, guid: 7686cf6a14ced564f8dbdb221a626368, type: 3}
+  effectDraw: {fileID: 11400000, guid: 4691a8022f0b99b448e21c291785d5b7, type: 2}
 --- !u!4 &616590871
 Transform:
   m_ObjectHideFlags: 0

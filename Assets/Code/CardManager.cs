@@ -38,8 +38,13 @@ public class CardManager : MonoBehaviour
     // remove later
     public Sprite testArtwork;
 
+    // remove or change later, the card manager should be able to assign effects using a list of them, or grabbing them directly from a folder
+    public EffectDraw effectDraw;
+
     private void Start()
     {
+        effectDraw.cardManager = this;
+
         // remove later
         removeStart();
         
@@ -63,6 +68,7 @@ public class CardManager : MonoBehaviour
             newCard.type = "Skill";
             newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
             newCard.artwork = testArtwork;
+            newCard.effect = effectDraw;
 
             // remove later
             newCard.name = newCard.name + i;
