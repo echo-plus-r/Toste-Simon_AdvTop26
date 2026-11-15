@@ -1,9 +1,12 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
+//using UnityEngine.EventSystems;
 using Unity.VisualScripting;
-using UnityEngine.UI;
+//using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
+using SerializeReferenceEditor;
+//using System;
+
 
 public class CardMovementScript : MonoBehaviour
 {
@@ -15,6 +18,8 @@ public class CardMovementScript : MonoBehaviour
     #region Passed By Card Manager
     // make this a get set if causing issues
     // should be passed by CardManager script
+    [SerializeReference]
+    [SR]
     public Card cardData;
 
     // should be passed to by the card manager
@@ -107,6 +112,10 @@ public class CardMovementScript : MonoBehaviour
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
+            foreach (EffectBase i in cardData.effects)
+            {
+                i.effect();
+            }
             cardManager.discardFromHand(parentGameObject);
         }
         // return to hand if released too low

@@ -38,6 +38,8 @@ public class CardManager : MonoBehaviour
     // remove later
     public Sprite testArtwork;
 
+    // remove later
+    EffectDraw effectDraw = new();
     private void Start()
     {
         // remove later
@@ -63,6 +65,11 @@ public class CardManager : MonoBehaviour
             newCard.type = "Skill";
             newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
             newCard.artwork = testArtwork;
+
+            // you wouldn't normally have to assign this constantly, but this is getting removed later so whatever
+            effectDraw.cardManager = this;
+
+            newCard.effects.Add(effectDraw);
 
             // remove later
             newCard.name = newCard.name + i;
