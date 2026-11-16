@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CardEffects", menuName = "Scriptable Objects/CardEffects")]
-public abstract class CardEffects : ScriptableObject
+[CreateAssetMenu(fileName = "CardEffect", menuName = "Scriptable Objects/CardEffects")]
+public abstract class BaseEffect : ScriptableObject
 {
     // i don't think we need a name here?
     //public new string name;

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EffectDraw", menuName = "Scriptable Objects/EffectDraw")]
-public class EffectDraw : CardEffects
+public class EffectDraw : BaseEffect
 {
     public override void Effect()
     {

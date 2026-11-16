@@ -15,7 +15,7 @@ public class CardMovementScript : MonoBehaviour
     #region Passed By Card Manager
     // make this a get set if causing issues
     // should be passed by CardManager script
-    public Card cardData;
+    public CardModel cardModel;
 
     // should be passed to by the card manager
     public CardManager cardManager;
@@ -107,7 +107,7 @@ public class CardMovementScript : MonoBehaviour
         if (buffer.position.y < transform.position.y) 
         {
             Debug.Log("the card has been played");
-            cardData.effect.Effect();
+            cardModel.effect.Effect();
             cardManager.discardFromHand(parentGameObject);
         }
         // return to hand if released too low
@@ -129,7 +129,7 @@ public class CardMovementScript : MonoBehaviour
 
     // this updates the visuals of the card (name, art, etc.)
     // this should be called whenever a card is created.
-    public void refreshDataVisuals(Card card)
+    public void refreshDataVisuals(CardModel card)
     {
         title.text = card.name;
         mana.text = card.mana.ToString();

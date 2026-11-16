@@ -5,13 +5,14 @@ using UnityEngine;
 public class CardManager : MonoBehaviour
 {
     // the deck lists
-    public List<Card> deck = new List<Card>(); // this contains a copy of every card the player has. never changed during a round
-    public List<Card> draw = new List<Card>(); // the player draws cards from here during a round
-    public List<Card> discard = new List<Card>(); // the player discards cards here
-    public List<Card> hand = new List<Card>(); // this is the player's hand
-    public List<Card> graveyard = new List<Card>(); // cards that enter here are not shuffled into any other pile
+    [SerializeReference] // remove serialization later if cards cannot be defined within the inspector
+    public List<CardModel> deck = new List<CardModel>(); // this contains a copy of every card the player has. never changed during a round
+    public List<CardModel> draw = new List<CardModel>(); // the player draws cards from here during a round
+    public List<CardModel> discard = new List<CardModel>(); // the player discards cards here
+    public List<CardModel> hand = new List<CardModel>(); // this is the player's hand
+    public List<CardModel> graveyard = new List<CardModel>(); // cards that enter here are not shuffled into any other pile
 
-    List<Card> tempHolder = new List<Card>(); // this is used to temporarily store cards. this is used for shuffling
+    List<CardModel> tempHolder = new List<CardModel>(); // this is used to temporarily store cards. this is used for shuffling
 
 
     [Header("UI Text")]
@@ -23,8 +24,8 @@ public class CardManager : MonoBehaviour
     // determines how many cards the player draws when their turn starts
     public int baseDraw;
 
-    // this is used to temporaraly store card data until it can be added to a list
-    Card newCard;
+    // this is used to temporaraly store card (model) data until it can be added to a list
+    CardModel newCardModel;
 
     public GameObject cardPrefab;
 
@@ -53,27 +54,27 @@ public class CardManager : MonoBehaviour
     // used for testing, remove later
     private void removeStart()
     {
-        
+
 
         // adding some test cards to the deck
         // remove later
         for (int i = 0; i < 10; i++)
         {
-            newCard = new Card();
+            newCardModel = new CardModel();
 
             //defining test variables for the new card
             // remove later
-            newCard.mana = 1;
-            newCard.name = "TESTING NAME ";
-            newCard.type = "Skill";
-            newCard.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
-            newCard.artwork = testArtwork;
-            newCard.effect = effectDraw;
+            newCardModel.mana = 1;
+            newCardModel.name = "TESTING NAME ";
+            newCardModel.type = "Skill";
+            newCardModel.description = "A testing card for testing purposes. if you are seeing this in the final game, something has gone wrong.";
+            newCardModel.artwork = testArtwork;
+            newCardModel.effect = effectDraw;
 
             // remove later
-            newCard.name = newCard.name + i;
+            newCardModel.name = newCardModel.name + i;
 
-            deck.Add(newCard);
+            deck.Add(newCardModel);
         }
 
         combatStart();
@@ -104,7 +105,7 @@ public class CardManager : MonoBehaviour
         // ^ better safe than sorry i guess
         tempHolder.Clear();
 
-        foreach (Card i in deck)
+        foreach (CardModel i in deck)
         {
             tempHolder.Add(i);
         }
@@ -112,7 +113,7 @@ public class CardManager : MonoBehaviour
         tempHolder = shuffleCardList(deck);
 
         draw.Clear();
-        foreach (Card i in tempHolder)
+        foreach (CardModel i in tempHolder)
         {
             draw.Add(i);
         }
@@ -158,7 +159,7 @@ public class CardManager : MonoBehaviour
     public void turnEnd()
     {
 
-        foreach (Card i in hand)
+        foreach (CardModel i in hand)
         {
             // note this has no nuance for StS keywords like "Retain" or "Etherial"
             // ^ presumably this should be held as a bool in the card C# object. if not then it will be stored somewhere accesable by the C# card object
@@ -172,7 +173,7 @@ public class CardManager : MonoBehaviour
     
     // esentally a "draw" 
     // to hand is true if the card is being moved to the hand
-    public void moveTopCard(List<Card> source, List<Card> destination, bool toHand)
+    public void moveTopCard(List<CardModel> source, List<CardModel> destination, bool toHand)
     {
         if (toHand)
         {
@@ -184,9 +185,8 @@ public class CardManager : MonoBehaviour
     }
 
     // moves a given card from one list to another
-    // DEV: this is untested, be weary...
     // to hand should be true if the card is being moved to the hand
-    public void moveGivenCard(Card card, List<Card> source, List<Card> destinition, bool toHand)
+    public void moveGivenCard(CardModel card, List<CardModel> source, List<CardModel> destinition, bool toHand)
     {
         if (source.Contains(card))
         {
@@ -223,7 +223,7 @@ public class CardManager : MonoBehaviour
     public void discardFromHand(GameObject cardGameObject)
     {
         CardMovementScript cardMovementScript = cardGameObject.GetComponentInChildren<CardMovementScript>();
-        Card cardData = cardMovementScript.cardData; 
+        CardModel cardData = cardMovementScript.cardModel; 
 
         moveGivenCard(cardData, hand, discard, false);
         
@@ -255,7 +255,7 @@ public class CardManager : MonoBehaviour
         tempHolder.Clear();
 
         // moving each card in the discard to the temporary holder
-        foreach (Card i in discard)
+        foreach (CardModel i in discard)
         {
             tempHolder.Add(i);
         }
@@ -264,7 +264,7 @@ public class CardManager : MonoBehaviour
         tempHolder = shuffleCardList(tempHolder);
 
         // adding the cards from the temporary holder into the draw pile
-        foreach (Card i in tempHolder)
+        foreach (CardModel i in tempHolder)
         {
             draw.Add(i);
         }
@@ -273,7 +273,7 @@ public class CardManager : MonoBehaviour
     }
 
     // this creates a prefab linked to a card object, it is not creating cards.
-    public void createCardPrefab(Card card)
+    public void createCardPrefab(CardModel card)
     {
         GameObject justSpawned;
         CardMovementScript cardMovementScript;
@@ -284,7 +284,7 @@ public class CardManager : MonoBehaviour
 
         // passing needed variables
         cardMovementScript.buffer = buffer;
-        cardMovementScript.cardData = card;
+        cardMovementScript.cardModel = card;
         cardMovementScript.cardManager = gameObject.GetComponent<CardManager>();
         cardMovementScript.parentGameObject = justSpawned;
 
@@ -299,14 +299,14 @@ public class CardManager : MonoBehaviour
     ///<summary>
     /// takes an unshuffled list and returns a shuffled list using the Fisher-Yates shuffle algorithm
     ///</summary>
-    public List<Card> shuffleCardList(List<Card> _unshuffled)
+    public List<CardModel> shuffleCardList(List<CardModel> _unshuffled)
     {
         // this is the list that holds the shuffled cards, it's returned at the end of the method
-        List<Card> shuffled = new List<Card>();
+        List<CardModel> shuffled = new List<CardModel>();
 
-        List<Card> unshuffled = new List<Card>();
+        List<CardModel> unshuffled = new List<CardModel>();
 
-        foreach (Card i in _unshuffled)
+        foreach (CardModel i in _unshuffled)
         {
             unshuffled.Add(i);
         }

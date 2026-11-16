@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88070c2b451b84c44b2d5f5c4064d306, type: 3}
   m_Name: EffectDraw
   m_EditorClassIdentifier: Assembly-CSharp::EffectDraw
-  name: 
   cardManager: {fileID: 0}
+  _amount: 2

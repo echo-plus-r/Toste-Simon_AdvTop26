@@ -1,7 +1,10 @@
 
+using System;
 using UnityEngine;
 
-public class Card
+// model is used furing runtime to store all data from card data objects
+[Serializable]
+public class CardModel 
 {
     public string name;
     public string description;
@@ -13,5 +16,5 @@ public class Card
     // the amount of mana used to play the card
     public int mana;
 
-    public CardEffects effect;
+    public BaseEffect effect;
 }
