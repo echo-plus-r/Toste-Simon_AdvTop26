@@ -829,7 +829,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66604a6eb51c9ce4085aa9a747487392, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardManager
-  deck: []
+  deck:
+  - rid: -2
   draw: []
   discard: []
   hand: []
@@ -847,7 +848,9 @@ MonoBehaviour:
   effectDraw: {fileID: 11400000, guid: 4691a8022f0b99b448e21c291785d5b7, type: 2}
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!4 &616590871
 Transform:
   m_ObjectHideFlags: 0
