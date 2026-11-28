@@ -51,4 +51,13 @@ public class HandScript : MonoBehaviour
             cards[i].transform.position = pos;
         }
     }
+
+    // call this before rewards have been given, and before combat starts
+    public void toggleCardDisplay(bool state)
+    {
+        foreach (GameObject gameObject in cards)
+        {
+            gameObject.SetActive(state);
+        }
+    }
 }

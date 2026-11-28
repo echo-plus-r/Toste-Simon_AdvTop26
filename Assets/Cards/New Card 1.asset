@@ -16,6 +16,6 @@ MonoBehaviour:
   description: Draw 2 cards
   type: attack
   id: 0
-  artwork: {fileID: -2814473457054810615, guid: 9da8118ce38cb734899e07cdcb7a51ce, type: 3}
+  artwork: {fileID: -4343534662954296152, guid: 7686cf6a14ced564f8dbdb221a626368, type: 3}
   mana: 0
   effect: {fileID: 11400000, guid: 4691a8022f0b99b448e21c291785d5b7, type: 2}

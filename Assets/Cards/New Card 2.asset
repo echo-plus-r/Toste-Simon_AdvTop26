@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df6f1b87e0cee84dae005b060f0a534, type: 3}
   m_Name: New Card 2
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  name: 
-  description: 
-  type: 
+  name: Test and Card
+  description: yet another test card
+  type: BRUH
   id: 0
-  artwork: {fileID: 0}
-  mana: 0
-  effect: {fileID: 0}
+  artwork: {fileID: -4343534662954296152, guid: 7686cf6a14ced564f8dbdb221a626368, type: 3}
+  mana: 9
+  effect: {fileID: 11400000, guid: 4691a8022f0b99b448e21c291785d5b7, type: 2}

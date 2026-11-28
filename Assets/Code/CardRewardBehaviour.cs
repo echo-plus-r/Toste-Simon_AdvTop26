@@ -36,11 +36,14 @@ public class CardRewardBehaviour : MonoBehaviour
     {
         
     }
+
+    // runs when the player releaces the mouse while hovering over the card
     private void OnMouseUp()
     {
-        cardReward.addCardToDeck(cardModel);
+        cardReward.addCardToDeck(_cardModel);
     }
 
+    // updates the card game object with the given card model
     public void refreshVisuals(CardModel cardModel)
     {
         artworkSpriteRenderer.sprite = cardModel.artwork;

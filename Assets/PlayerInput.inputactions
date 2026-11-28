@@ -74,6 +74,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "F5",
+                    "type": "Button",
+                    "id": "e729b67d-d354-4355-ae8b-1de21a6a49fc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -118,6 +128,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "F4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a22240c7-5104-41db-830f-e1d5c1e66d34",
+                    "path": "<Keyboard>/f5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "F5",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

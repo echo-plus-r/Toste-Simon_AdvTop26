@@ -5,6 +5,9 @@ public class DEV_CardManager : MonoBehaviour
 {
     CardManager cardManager;
 
+    // the reward screen ui object
+    public GameObject rewardScreen;
+
     // input variables
     float f1, f2, f3, f4;
 
@@ -50,5 +53,11 @@ public class DEV_CardManager : MonoBehaviour
     {
         f4 = iv.Get<float>();
         Debug.Break();
+    }
+
+    void OnF5(InputValue iv) 
+    {
+        rewardScreen.SetActive(true);
+        cardManager.handScript.toggleCardDisplay(false);
     }
 }

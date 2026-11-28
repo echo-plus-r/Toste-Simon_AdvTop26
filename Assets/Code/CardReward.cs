@@ -5,13 +5,14 @@ public class CardReward : MonoBehaviour
 {
     public CardManager cardManager;
 
-    GameObject rewardScreen;
-
+    // an array of card data that the script draws from to get random rewards
     public CardData[] testPool;
 
     // holds the cardRewardBehaviour scripts of each of the card game objects in the reward screen
     // there should be 3 game objects here, make it higher/lower at your own risk
     public CardRewardBehaviour[] rewardSlots;
+
+    public GameObject rewardContinueButton;
 
 
     public void randomizeCards()
@@ -19,7 +20,9 @@ public class CardReward : MonoBehaviour
         // maybe rename this local variable, idk, might be clear enough
         foreach (CardRewardBehaviour behaviourScript in rewardSlots)
         {
+            // this random selection needs to prevent having the same card appear twice
             CardData selectedCard = testPool[Random.Range(0, testPool.Length)];
+
             CardModel cardModel = behaviourScript.cardModel;
 
             cardModel.name = selectedCard.name;
@@ -35,6 +38,8 @@ public class CardReward : MonoBehaviour
     public void addCardToDeck(CardModel cardModel)
     {
         cardManager.deck.Add(cardModel);
-        rewardScreen.SetActive(false);
+        cardManager.updateUI();
+        gameObject.SetActive(false);
+        rewardContinueButton.SetActive(true);
     }
 }
