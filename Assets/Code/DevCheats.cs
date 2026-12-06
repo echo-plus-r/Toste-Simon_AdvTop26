@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DEV_CardManager : MonoBehaviour
+public class DevCheats : MonoBehaviour
 {
     CardManagerScript cardManager;
 
     // the reward screen ui object
     public GameObject rewardScreen;
+
+    
 
     // input variables
     float f1, f2, f3, f4;
@@ -59,5 +61,10 @@ public class DEV_CardManager : MonoBehaviour
     {
         rewardScreen.SetActive(true);
         cardManager.handScript.toggleCardDisplay(false);
+    }
+
+    void OnF6(InputValue iv)
+    {
+
     }
 }

@@ -84,6 +84,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "F6",
+                    "type": "Button",
+                    "id": "9e160517-a5a5-4230-95b1-934a9333dba3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -139,6 +149,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "F5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "be218157-3a26-42cd-8daa-415260c6e654",
+                    "path": "<Keyboard>/f6",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "F6",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
