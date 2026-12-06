@@ -18,7 +18,7 @@ public class CardMovementScript : MonoBehaviour
     public CardModel cardModel;
 
     // should be passed to by the card manager
-    public CardManager cardManager;
+    public CardManagerScript cardManager;
 
     public GameObject parentGameObject;
     #endregion

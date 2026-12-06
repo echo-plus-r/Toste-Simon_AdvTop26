@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CardReward : MonoBehaviour
+public class CardRewardScript : MonoBehaviour
 {
-    public CardManager cardManager;
+    public CardManagerScript cardManager;
 
     // an array of card data that the script draws from to get random rewards
     public CardData[] testPool;
 
     // holds the cardRewardBehaviour scripts of each of the card game objects in the reward screen
     // there should be 3 game objects here, make it higher/lower at your own risk
-    public CardRewardBehaviour[] rewardSlots;
+    public CardRewardBehaviourScript[] rewardSlots;
 
     public GameObject rewardContinueButton;
 
@@ -18,7 +18,7 @@ public class CardReward : MonoBehaviour
     public void randomizeCards()
     {
         // maybe rename this local variable, idk, might be clear enough
-        foreach (CardRewardBehaviour behaviourScript in rewardSlots)
+        foreach (CardRewardBehaviourScript behaviourScript in rewardSlots)
         {
             // this random selection needs to prevent having the same card appear twice
             CardData selectedCard = testPool[Random.Range(0, testPool.Length)];

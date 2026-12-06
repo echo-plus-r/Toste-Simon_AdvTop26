@@ -8,7 +8,7 @@ public abstract class BaseEffect : ScriptableObject
     //public new string name;
 
     // maybe make this a get set, shouldn't be needed, as there's only one carManager at a time
-    public CardManager cardManager;
+    public CardManagerScript cardManager;
 
     // specifies the main quantity of a card
     // EX: attack an enemy [amount] many times

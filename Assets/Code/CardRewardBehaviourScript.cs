@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-public class CardRewardBehaviour : MonoBehaviour
+public class CardRewardBehaviourScript : MonoBehaviour
 {
-    CardReward cardReward;
+    CardRewardScript cardReward;
 
     [SerializeField]
     private CardModel _cardModel;
@@ -28,7 +28,7 @@ public class CardRewardBehaviour : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cardReward = GetComponentInParent<CardReward>();
+        cardReward = GetComponentInParent<CardRewardScript>();
     }
 
     // Update is called once per frame

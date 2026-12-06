@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class DEV_CardManager : MonoBehaviour
 {
-    CardManager cardManager;
+    CardManagerScript cardManager;
 
     // the reward screen ui object
     public GameObject rewardScreen;
@@ -14,7 +14,7 @@ public class DEV_CardManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cardManager = GetComponent<CardManager>();
+        cardManager = GetComponent<CardManagerScript>();
     }
 
     // Update is called once per frame

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class CardManager : MonoBehaviour
+public class CardManagerScript : MonoBehaviour
 {
     // the deck lists
     [SerializeReference] // remove serialization later if cards cannot be defined within the inspector
@@ -285,7 +285,7 @@ public class CardManager : MonoBehaviour
         // passing needed variables
         cardMovementScript.buffer = buffer;
         cardMovementScript.cardModel = card;
-        cardMovementScript.cardManager = gameObject.GetComponent<CardManager>();
+        cardMovementScript.cardManager = gameObject.GetComponent<CardManagerScript>();
         cardMovementScript.parentGameObject = justSpawned;
 
         // this can maybe be done in the card movement script's start?
