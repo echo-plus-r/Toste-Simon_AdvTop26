@@ -10,6 +10,8 @@ public class MCDManagerScript : MonoBehaviour
 
     public Vector2 displayed = new Vector2(0, 7);
 
+    public CardManagerScript cardManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,19 +28,41 @@ public class MCDManagerScript : MonoBehaviour
     {
         if (nextPage)
         {
-            displayed.x += 8;
-            displayed.y += 8;
+            displayed.x += 7;
+            displayed.y += 7;
         }
         else 
         {
-            displayed.x -= 8;
-            displayed.y -= 8;
+            displayed.x -= 7;
+            displayed.y -= 7;
         }
         refreshVisuals();
     }
 
-    public void setActiveDeck(List<CardModel> inputDeck)
+    // normally i wouldn't want this as a string, but i'm working with buttons and i can't really see another way to do this
+    public void setActiveDeck(string deckName)
     {
+        List<CardModel> inputDeck = new List<CardModel>();
+        bool shuffleDeck = false;
+        switch (deckName)
+        {
+            case "deck":
+                inputDeck = cardManager.deck;
+                break;
+            case "draw":
+                inputDeck = cardManager.draw;
+                shuffleDeck = true;
+                break;
+            case "discard":
+                inputDeck = cardManager.discard;
+                break;
+            case "graveyard":
+                inputDeck = cardManager.graveyard;
+                break;
+            default:
+                Debug.LogError("Invalid Deck Name " + '"' + deckName + '"' );
+                break;
+        }
         // note that lists are copied this way to make actual copies instead of pointing to the same object
 
         // removinge each card from the active deck
@@ -52,17 +76,27 @@ public class MCDManagerScript : MonoBehaviour
         {
             activeDeck.Add(i);
         }
+
+        // this is so player's can't cheat and see the order of their draw pile.
+        if (shuffleDeck)
+        {
+            activeDeck = cardManager.shuffleCardList(activeDeck);
+        }
+
+        refreshVisuals();
     }
 
     void refreshVisuals()
     {
         CardModel[] cardArray = activeDeck.ToArray();
-        for(int i = (int)displayed.x; i < displayed.y; i++)
+        for(int i = 0; i < 8; i++)
         {
-            if (cardArray[i] != null)
+            if (cardArray.Length > i + 1)
             {
                 displayCard[i].gameObject.SetActive(true);
-                displayCard[i].refreshDataVisuals(cardArray[i]);
+                Debug.Log("displayed: " + displayed.x);
+                Debug.Log("i: " + i);
+                displayCard[i].refreshDataVisuals(cardArray[((int)displayed.x + i) - 1]);
             }
             else
             {
