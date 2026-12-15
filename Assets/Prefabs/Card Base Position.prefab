@@ -121,7 +121,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 6.78, y: 8.74}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -138,10 +138,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b42e2e4c820b2ff48907d4e73316acb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardMovementScript
+  cardModel:
+    name: 
+    description: 
+    type: 
+    id: 0
+    artwork: {fileID: 0}
+    mana: 0
+    effect: {fileID: 0}
   cardManager: {fileID: 0}
   parentGameObject: {fileID: 0}
   sortingOrder: 0
-  parentTransform: {fileID: 0}
   buffer: {fileID: 0}
   artworkSpriteRenderer: {fileID: 2745231251382508583}
   baseSpriteRenderer: {fileID: 538348834386894260}
@@ -188,7 +195,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 6.78, y: 8.74}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 6.78, y: 8.74}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

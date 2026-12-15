@@ -12,9 +12,11 @@ public class CardRewardScript : MonoBehaviour
     // there should be 3 game objects here, make it higher/lower at your own risk
     public CardRewardBehaviourScript[] rewardSlots;
 
-    public GameObject rewardContinueButton;
+    public GameObject rewardSkipButton;
 
 
+    // selects a random card from a card pool
+    // currently it's just the testing card pool, but this may change later
     public void randomizeCards()
     {
         // maybe rename this local variable, idk, might be clear enough
@@ -35,11 +37,13 @@ public class CardRewardScript : MonoBehaviour
             behaviourScript.refreshVisuals(cardModel);
         }
     }
+
+    // adds a card to the deck
     public void addCardToDeck(CardModel cardModel)
     {
         cardManager.deck.Add(cardModel);
         cardManager.updateUI();
         gameObject.SetActive(false);
-        rewardContinueButton.SetActive(true);
+        rewardSkipButton.SetActive(true);
     }
 }
